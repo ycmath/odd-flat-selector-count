@@ -1,0 +1,25 @@
+FPGSEL_C3K_FINAL_V1_EXACT_ARITHMETIC
+M_2min_signed_minor 166375
+M_2min_plus_e_slice 151875
+M_BX_forced_exact_C_3_k_ge_3 103275
+removed_by_BX_forcing 48600
+all_A_e_case 91125
+one_A_non_e_case 12150
+pair_witnesses 66
+near_unanimity_internal_nodes 4017
+interpolation_nodes 4083
+F_3_k_ge_3 393216
+F_times_C_for_n3_kge3 40609382400
+M_2min_166375 PASS
+M_e_slice_151875 PASS
+M_BX_103275 PASS
+removed_by_BX_48600 PASS
+witness_signed_minor_ok PASS
+witness_e_slice_ok PASS
+witness_bx_forcing_fails PASS
+pair_witnesses_66 PASS
+nu_nodes_4017 PASS
+interpolation_nodes_4083 PASS
+F_3_k_ge_3_393216 PASS
+full_factor_product_40609382400 PASS
+status PASS

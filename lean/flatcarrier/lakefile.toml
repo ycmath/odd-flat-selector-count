@@ -1,0 +1,5 @@
+name = "FlatCarrier"
+defaultTargets = ["FlatCarrier"]
+
+[[lean_lib]]
+name = "FlatCarrier"

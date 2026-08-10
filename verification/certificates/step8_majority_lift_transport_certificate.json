@@ -1,0 +1,583 @@
+{
+  "schema": "fpgsel.step8.majority_lift_transport.v1",
+  "generated_at": "2026-06-05T09:32:38Z",
+  "status": "FAIL",
+  "claim": {
+    "name": "Majority-lift transport from Step-4 projections to full 12-cell BX-forced envelope",
+    "conclusion": "R_3^G = M_BX-forced(3) and C(3,k>=3)=103275, assuming Step-3 necessary laws and Step-4 projection saturation replayed here.",
+    "not_claimed": "This certificate does not Lean-check the abstract universal algebra lemma and does not extract minimal-size terms for all 103275 tables. It gives an explicit interpolation proof skeleton plus exact finite premise replay."
+  },
+  "checks": {
+    "carrier_near_unanimity": true,
+    "step4_replay_pass": false,
+    "step4_rows_1_2_3_present": false,
+    "step4_rows_1_2_3_bad_zero": false,
+    "pair_cover_all_66": true,
+    "interpolation_dag_parent_coverage": true,
+    "bx_forced_count_103275": true
+  },
+  "carrier_near_unanimity": {
+    "states": [
+      "+1",
+      "-1",
+      "+2",
+      "-2",
+      "+3",
+      "-3",
+      "e",
+      "bot",
+      "top"
+    ],
+    "p_involution": true,
+    "meet_commutative": true,
+    "join_commutative": true,
+    "majority_mu_law": true,
+    "near_unanimity_laws_m_3_to_12": {
+      "3": true,
+      "4": true,
+      "5": true,
+      "6": true,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true,
+      "11": true,
+      "12": true
+    },
+    "bad_examples": [],
+    "status": true
+  },
+  "step4_projection_saturation_replay": {
+    "status": "SKIPPED",
+    "status_line": "SKIPPED"
+  },
+  "pair_cover_from_step4": {
+    "pair_count": 66,
+    "all_pairs_covered_by_A_plus_le_3B": true,
+    "cover_map": {
+      "A1,A2": [
+        "A1",
+        "A2",
+        "A3",
+        "B1S"
+      ],
+      "A1,A3": [
+        "A1",
+        "A2",
+        "A3",
+        "B1S"
+      ],
+      "A1,B1S": [
+        "A1",
+        "A2",
+        "A3",
+        "B1S"
+      ],
+      "A1,B1A": [
+        "A1",
+        "A2",
+        "A3",
+        "B1A"
+      ],
+      "A1,B1X": [
+        "A1",
+        "A2",
+        "A3",
+        "B1X"
+      ],
+      "A1,B2S": [
+        "A1",
+        "A2",
+        "A3",
+        "B2S"
+      ],
+      "A1,B2A": [
+        "A1",
+        "A2",
+        "A3",
+        "B2A"
+      ],
+      "A1,B2X": [
+        "A1",
+        "A2",
+        "A3",
+        "B2X"
+      ],
+      "A1,B3S": [
+        "A1",
+        "A2",
+        "A3",
+        "B3S"
+      ],
+      "A1,B3A": [
+        "A1",
+        "A2",
+        "A3",
+        "B3A"
+      ],
+      "A1,B3X": [
+        "A1",
+        "A2",
+        "A3",
+        "B3X"
+      ],
+      "A2,A3": [
+        "A1",
+        "A2",
+        "A3",
+        "B1S"
+      ],
+      "A2,B1S": [
+        "A1",
+        "A2",
+        "A3",
+        "B1S"
+      ],
+      "A2,B1A": [
+        "A1",
+        "A2",
+        "A3",
+        "B1A"
+      ],
+      "A2,B1X": [
+        "A1",
+        "A2",
+        "A3",
+        "B1X"
+      ],
+      "A2,B2S": [
+        "A1",
+        "A2",
+        "A3",
+        "B2S"
+      ],
+      "A2,B2A": [
+        "A1",
+        "A2",
+        "A3",
+        "B2A"
+      ],
+      "A2,B2X": [
+        "A1",
+        "A2",
+        "A3",
+        "B2X"
+      ],
+      "A2,B3S": [
+        "A1",
+        "A2",
+        "A3",
+        "B3S"
+      ],
+      "A2,B3A": [
+        "A1",
+        "A2",
+        "A3",
+        "B3A"
+      ],
+      "A2,B3X": [
+        "A1",
+        "A2",
+        "A3",
+        "B3X"
+      ],
+      "A3,B1S": [
+        "A1",
+        "A2",
+        "A3",
+        "B1S"
+      ],
+      "A3,B1A": [
+        "A1",
+        "A2",
+        "A3",
+        "B1A"
+      ],
+      "A3,B1X": [
+        "A1",
+        "A2",
+        "A3",
+        "B1X"
+      ],
+      "A3,B2S": [
+        "A1",
+        "A2",
+        "A3",
+        "B2S"
+      ],
+      "A3,B2A": [
+        "A1",
+        "A2",
+        "A3",
+        "B2A"
+      ],
+      "A3,B2X": [
+        "A1",
+        "A2",
+        "A3",
+        "B2X"
+      ],
+      "A3,B3S": [
+        "A1",
+        "A2",
+        "A3",
+        "B3S"
+      ],
+      "A3,B3A": [
+        "A1",
+        "A2",
+        "A3",
+        "B3A"
+      ],
+      "A3,B3X": [
+        "A1",
+        "A2",
+        "A3",
+        "B3X"
+      ],
+      "B1S,B1A": [
+        "A1",
+        "A2",
+        "A3",
+        "B1A",
+        "B1S"
+      ],
+      "B1S,B1X": [
+        "A1",
+        "A2",
+        "A3",
+        "B1S",
+        "B1X"
+      ],
+      "B1S,B2S": [
+        "A1",
+        "A2",
+        "A3",
+        "B1S",
+        "B2S"
+      ],
+      "B1S,B2A": [
+        "A1",
+        "A2",
+        "A3",
+        "B1S",
+        "B2A"
+      ],
+      "B1S,B2X": [
+        "A1",
+        "A2",
+        "A3",
+        "B1S",
+        "B2X"
+      ],
+      "B1S,B3S": [
+        "A1",
+        "A2",
+        "A3",
+        "B1S",
+        "B3S"
+      ],
+      "B1S,B3A": [
+        "A1",
+        "A2",
+        "A3",
+        "B1S",
+        "B3A"
+      ],
+      "B1S,B3X": [
+        "A1",
+        "A2",
+        "A3",
+        "B1S",
+        "B3X"
+      ],
+      "B1A,B1X": [
+        "A1",
+        "A2",
+        "A3",
+        "B1A",
+        "B1X"
+      ],
+      "B1A,B2S": [
+        "A1",
+        "A2",
+        "A3",
+        "B1A",
+        "B2S"
+      ],
+      "B1A,B2A": [
+        "A1",
+        "A2",
+        "A3",
+        "B1A",
+        "B2A"
+      ],
+      "B1A,B2X": [
+        "A1",
+        "A2",
+        "A3",
+        "B1A",
+        "B2X"
+      ],
+      "B1A,B3S": [
+        "A1",
+        "A2",
+        "A3",
+        "B1A",
+        "B3S"
+      ],
+      "B1A,B3A": [
+        "A1",
+        "A2",
+        "A3",
+        "B1A",
+        "B3A"
+      ],
+      "B1A,B3X": [
+        "A1",
+        "A2",
+        "A3",
+        "B1A",
+        "B3X"
+      ],
+      "B1X,B2S": [
+        "A1",
+        "A2",
+        "A3",
+        "B1X",
+        "B2S"
+      ],
+      "B1X,B2A": [
+        "A1",
+        "A2",
+        "A3",
+        "B1X",
+        "B2A"
+      ],
+      "B1X,B2X": [
+        "A1",
+        "A2",
+        "A3",
+        "B1X",
+        "B2X"
+      ],
+      "B1X,B3S": [
+        "A1",
+        "A2",
+        "A3",
+        "B1X",
+        "B3S"
+      ],
+      "B1X,B3A": [
+        "A1",
+        "A2",
+        "A3",
+        "B1X",
+        "B3A"
+      ],
+      "B1X,B3X": [
+        "A1",
+        "A2",
+        "A3",
+        "B1X",
+        "B3X"
+      ],
+      "B2S,B2A": [
+        "A1",
+        "A2",
+        "A3",
+        "B2A",
+        "B2S"
+      ],
+      "B2S,B2X": [
+        "A1",
+        "A2",
+        "A3",
+        "B2S",
+        "B2X"
+      ],
+      "B2S,B3S": [
+        "A1",
+        "A2",
+        "A3",
+        "B2S",
+        "B3S"
+      ],
+      "B2S,B3A": [
+        "A1",
+        "A2",
+        "A3",
+        "B2S",
+        "B3A"
+      ],
+      "B2S,B3X": [
+        "A1",
+        "A2",
+        "A3",
+        "B2S",
+        "B3X"
+      ],
+      "B2A,B2X": [
+        "A1",
+        "A2",
+        "A3",
+        "B2A",
+        "B2X"
+      ],
+      "B2A,B3S": [
+        "A1",
+        "A2",
+        "A3",
+        "B2A",
+        "B3S"
+      ],
+      "B2A,B3A": [
+        "A1",
+        "A2",
+        "A3",
+        "B2A",
+        "B3A"
+      ],
+      "B2A,B3X": [
+        "A1",
+        "A2",
+        "A3",
+        "B2A",
+        "B3X"
+      ],
+      "B2X,B3S": [
+        "A1",
+        "A2",
+        "A3",
+        "B2X",
+        "B3S"
+      ],
+      "B2X,B3A": [
+        "A1",
+        "A2",
+        "A3",
+        "B2X",
+        "B3A"
+      ],
+      "B2X,B3X": [
+        "A1",
+        "A2",
+        "A3",
+        "B2X",
+        "B3X"
+      ],
+      "B3S,B3A": [
+        "A1",
+        "A2",
+        "A3",
+        "B3A",
+        "B3S"
+      ],
+      "B3S,B3X": [
+        "A1",
+        "A2",
+        "A3",
+        "B3S",
+        "B3X"
+      ],
+      "B3A,B3X": [
+        "A1",
+        "A2",
+        "A3",
+        "B3A",
+        "B3X"
+      ]
+    }
+  },
+  "majority_interpolation_dag": {
+    "index_cells": [
+      "A1",
+      "A2",
+      "A3",
+      "B1S",
+      "B1A",
+      "B1X",
+      "B2S",
+      "B2A",
+      "B2X",
+      "B3S",
+      "B3A",
+      "B3X"
+    ],
+    "width": 12,
+    "pair_witness_leaves": 66,
+    "near_unanimity_internal_nodes": 4017,
+    "total_nodes_subsets_size_ge_2": 4083,
+    "node_count_by_width": {
+      "2": 66,
+      "3": 220,
+      "4": 495,
+      "5": 792,
+      "6": 924,
+      "7": 792,
+      "8": 495,
+      "9": 220,
+      "10": 66,
+      "11": 12,
+      "12": 1
+    },
+    "parent_coverage_property_ok": true,
+    "bad_parent_coverage_examples": [],
+    "nu_ops_by_width_naive_expansion": {
+      "3": {
+        "meet_ops_per_nu": 3,
+        "join_ops_per_nu": 2
+      },
+      "4": {
+        "meet_ops_per_nu": 8,
+        "join_ops_per_nu": 3
+      },
+      "5": {
+        "meet_ops_per_nu": 15,
+        "join_ops_per_nu": 4
+      },
+      "6": {
+        "meet_ops_per_nu": 24,
+        "join_ops_per_nu": 5
+      },
+      "7": {
+        "meet_ops_per_nu": 35,
+        "join_ops_per_nu": 6
+      },
+      "8": {
+        "meet_ops_per_nu": 48,
+        "join_ops_per_nu": 7
+      },
+      "9": {
+        "meet_ops_per_nu": 63,
+        "join_ops_per_nu": 8
+      },
+      "10": {
+        "meet_ops_per_nu": 80,
+        "join_ops_per_nu": 9
+      },
+      "11": {
+        "meet_ops_per_nu": 99,
+        "join_ops_per_nu": 10
+      },
+      "12": {
+        "meet_ops_per_nu": 120,
+        "join_ops_per_nu": 11
+      }
+    },
+    "status": true
+  },
+  "count": {
+    "all_A_equal_e": 91125,
+    "exactly_one_A_non_e": 12150,
+    "total_BX_forced": 103275,
+    "removed_from_step2_envelope_151875": 48600,
+    "formula": "45^3 + 3*2*45^2",
+    "status": true
+  },
+  "proof_skeleton": {
+    "base": "For every pair {p,q}, Step-4 saturation supplies a realized witness W_{pq} agreeing with the target on p,q.",
+    "inductive_node": "For |J|>=3, W_J := nu_|J|(W_{J\\{j}} for j in J). At coordinate c in J, all parents except possibly W_{J\\{c}} already equal the target, so near-unanimity returns the target value.",
+    "final": "W_I agrees with the target on all 12 cells, so the target table is realized."
+  }
+}

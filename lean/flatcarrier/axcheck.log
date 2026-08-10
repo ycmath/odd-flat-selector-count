@@ -1,0 +1,8 @@
+'FlatCarrier.finChoice' depends on axioms: [propext]
+'FlatCarrier.exists_skip_eq' depends on axioms: [propext, Quot.sound]
+'FlatCarrier.majority_lift_indexed' depends on axioms: [propext, Quot.sound]
+'FlatCarrier.lattice_sanity' depends on axioms: [propext]
+'FlatCarrier.nu3_law' depends on axioms: [propext]
+'FlatCarrier.q2_behavior' depends on axioms: [propext]
+'FlatCarrier.q2_not_global' depends on axioms: [propext]
+'FlatCarrier.count_103275' does not depend on any axioms

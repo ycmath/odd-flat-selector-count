@@ -1,0 +1,11 @@
+STEP8_REPLAY_OF_STEP4_LOW_PROJECTION_SATURATION
+carrier=M_with_one_fixed_point_e_and_three_nonfixed_P_orbits
+cells=A1,A2,A3 plus selected B_iS/B_iA/B_iX
+subset_size=1 total=9 bad=0 max_clone=95 max_R=27 max_expected=27
+subset_size=2 total=36 bad=0 max_clone=419 max_R=95 max_expected=95
+subset_size=3 total=84 bad=0 max_clone=1991 max_R=275 max_expected=275
+LOCAL_BLOCK_PROJECTIONS
+coord=1 local_step3_blocks_seen=47 expected=47
+coord=2 local_step3_blocks_seen=47 expected=47
+coord=3 local_step3_blocks_seen=47 expected=47
+status=PASS

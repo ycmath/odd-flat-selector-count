@@ -1,0 +1,579 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{fact}[theorem]{Fact}
+\newtheorem{law}[theorem]{Law}
+\theoremstyle{remark}
+\newtheorem{remarkc}[theorem]{Remark}
+
+\newcommand{\Clo}{\ensuremath{\mathrm{Clo}}}
+\newcommand{\Reven}{\ensuremath{R_{\mathrm{even}}}}
+\newcommand{\NU}{\ensuremath{\mathrm{NU}}}
+\newcommand{\MBX}{\ensuremath{M_{BX}(3)}}
+\newcommand{\RG}{\ensuremath{R_3^G}}
+
+\title{Exact Selector Counting on the Odd Flat Carrier:\\
+Refutation of the Linear Routing Law\\ and the Count 103{,}275}
+\author{Won Chul Yang\\ \small Independent Researcher, Seoul, Republic of Korea\\
+\small \texttt{wcy0969@gmail.com}}
+\date{Public edition v1.0 --- 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}\small\itshape
+Part of the author's dual-rail carrier series (companion releases in the
+bibliography). The structural results are proved in full; the finitely
+many closure facts they consume are certified by replayable computations
+shipped with this paper, and the interpolation lemma and final
+arithmetic are additionally machine-verified in dependency-minimal
+Lean~4 (core only; no mathlib; no \texttt{native\_decide}; no
+\texttt{sorry}; kernel axiom profile at most
+\texttt{[propext, Quot.sound]}).
+\end{center}
+
+\begin{abstract}
+On the odd flat carrier --- the height-two lattice whose atoms are $k$
+rail-swap pairs together with one swap-fixed atom $e$ --- consider the
+clone $G=\Clo\{\wedge,\vee,P\}$ and, over the projection base $x_1$, the
+selector data that a ternary $G$-term induces on inputs containing the
+fixed atom. We prove two results. First, the linear routing law, which
+predicts $2n+1$ fixed-point extension behaviors at every arity $n$, is
+false for $n\ge3$: the explicit term
+$Q_2=(x_1\wedge(x_2\vee Px_2))\vee(x_2\wedge Px_2)$ routes conditionally
+on a coordinate rather than globally. Second, for $k\ge3$ the exact
+ternary selector count is
+\[
+C(3,k{\ge}3)=45^3+6\cdot45^2=\mathbf{103{,}275}:
+\]
+the realizable selector tables are exactly those satisfying three
+necessity laws --- signed binary-minor compatibility, the constant-$e$
+slice sparsity law $\#\{i:A_i\ne e\}\le1$, and the BX-forcing law
+$A_i\ne e\Rightarrow B_{i,X}=e$ --- and every such table is realized,
+by a Baker--Pixley-style near-unanimity interpolation over certified
+pair witnesses. The necessity laws rest on three finite closure
+computations and the sufficiency on a finite family of projection
+saturations; all are shipped as replayable certificates and were
+reproduced independently for this edition. The count is stated for
+$k\ge3$ and claims nothing at $k=2$; the general-arity extension-count
+problem and the product formula for the full restriction count are
+stated as open.
+\end{abstract}
+
+\noindent\textbf{Keywords:} clone theory; flat lattices; near-unanimity
+terms; Baker--Pixley interpolation; certified computation; Lean~4.\\
+\textbf{MSC 2020:} 08A40, 06B25, 08A70, 68V15.
+
+\section{Introduction}
+
+The author's dual-rail carrier series \cite{wcy2,coatom,crown} studies
+clones of the form $G=\Clo\{\wedge,\vee,P\}$ on small flat lattices,
+where $P$ is an atom involution. On the four-state dual-rail carrier the
+resolved atoms form a single $P$-orbit, and the restriction theory is
+completely understood: the outer fragment is exactly the self-dual clone
+of the resolved face \cite{crown}. The present paper concerns the next
+carrier in the family, the \emph{odd flat carrier}, whose resolved atoms
+consist of $k$ swap pairs \emph{plus one $P$-fixed atom $e$} --- the
+minimal setting in which ``resolution to a fixed point'' becomes
+expressible inside the clone.
+
+The question is extension counting: over a fixed behavior on the
+fixed-point-free inputs (the \emph{base}), how many distinct behaviors
+can a $G$-term exhibit on the inputs that contain $e$? A natural
+conjecture --- the \emph{linear routing law} --- predicts that a term's
+fixed-point behavior is governed by a single global routing target: one
+of the $n$ coordinates, forward or backward, or the fixed point itself,
+for $2n+1$ behaviors in total. The law is correct at $n=2$ (a certified
+closure computation gives exactly $5=2\cdot2+1$ behaviors) and its lower
+bound is correct at every arity. We show it is \textbf{false} from
+$n=3$ on, by the explicit term
+\[
+Q_2=(x_1\wedge(x_2\vee Px_2))\vee(x_2\wedge Px_2),
+\]
+which behaves as $x_1$ on fixed-point-free inputs but routes
+\emph{conditionally on coordinate 2} --- to $e$ when $x_2=e$, to $x_1$
+otherwise --- a behavior no global target produces
+(Theorem~\ref{thm:refute}).
+
+The refutation opens the exact-counting problem at $n=3$, and the second
+result closes it for every $k\ge3$:
+\begin{quote}
+\textbf{Theorem \ref{thm:count}.} For $k\ge3$, the ternary selector
+count over the base $x_1$ is $C(3,k{\ge}3)=45^3+6\cdot45^2=103{,}275$.
+\end{quote}
+
+The proof has the shape of a certified-computation argument, with a
+clean structural core.
+
+\emph{Necessity} (\S\ref{sec:laws}). Every realizable selector table
+satisfies three laws, each obtained by specializing the term along a
+finite family of substitutions and consulting a finite closure
+computation: (i) \emph{signed binary minors} --- every signed diagonal
+identification of a ternary term is a binary term, so its induced binary
+table must be one of the five certified binary patterns; (ii) the
+\emph{constant-$e$ slice law} --- holding one coordinate at $e$ produces
+a binary term of the expanded clone $\Clo\{\wedge,\vee,P,e\}$, whose
+certified quotient closure forces $\#\{i:A_i\ne e\}\le1$; (iii) the
+\emph{BX-forcing law} $A_i\ne e\Rightarrow B_{i,X}=e$, from a certified
+ternary closure probe. The laws successively cut the a-priori envelope
+$2{,}460{,}375\to166{,}375\to151{,}875\to103{,}275$, each cut strict and
+explicitly witnessed.
+
+\emph{Sufficiency} (\S\ref{sec:suff}). Every table satisfying the three
+laws is realized by a $G$-term. The engine is the Baker--Pixley
+principle \cite{bakerpixley}: the carrier lattice has near-unanimity
+terms of every arity $m\ge3$ (the lattice terms
+$\NU_m=\bigvee_r\bigwedge_{s\ne r}y_s$, which use only $\wedge$ and
+$\vee$), so the set of realizable tables --- closed under pointwise
+$\NU_m$ --- contains every table all of whose \emph{pair} projections
+are realized. The 66 pair witnesses are supplied by a certified family
+of projection saturations; the interpolation climbs a DAG of 4{,}017
+near-unanimity nodes to the full 12-cell table.
+
+The certificates ship with the paper and were reproduced independently
+on a second toolchain for this edition; the interpolation lemma and the
+final count are additionally machine-verified in Lean~4
+(\S\ref{sec:mech}).
+
+\paragraph{Scope discipline.} The count is asserted for $k\ge3$, where
+the third orbit makes the cell alphabet stable; $k=2$ is not claimed.
+The result is a \emph{selector count} --- a size statement about
+extension data --- and is not identified with any obstruction-theoretic
+or cohomological invariant of the carrier series. The general-arity
+count, the equal-fiber factorization of the full restriction count, and
+the general fixed-point-free product formula are open
+(\S\ref{sec:open}).
+
+\section{The Odd Flat Carrier}
+
+\begin{definition}\label{def:carrier}
+Fix $k\ge1$. The odd flat carrier is the height-two lattice
+\[
+M=\{\bot\}\cup R\cup\{\top\},\qquad
+R=\Reven\sqcup\{e\},\qquad
+\Reven=O_1\sqcup\cdots\sqcup O_k,
+\]
+whose atoms are the $2k+1$ elements of $R$: the $k$ orbit pairs
+$O_a=\{r_a,Pr_a\}$ and the single atom $e$. Distinct atoms meet at
+$\bot$ and join at $\top$. The involution $P$ swaps each pair $O_a$ and
+fixes $e,\bot,\top$; it is a lattice automorphism. The clone under study
+is $G=\Clo\{\wedge,\vee,P\}$. An $n$-ary $G$-term is \emph{$R$-valued}
+on a set of inputs if its values there lie in $R$.
+\end{definition}
+
+\begin{lemma}[automorphism equivariance]\label{lem:aut}
+Let $\mathrm{Aut}(M)$ be the group of lattice automorphisms of $M$
+commuting with $P$. Then $\mathrm{Aut}(M)$ contains the wreath group of
+all permutations of the $k$ orbit pairs combined with independent
+within-pair flips (fixing $e,\bot,\top$), and every $G$-term commutes
+with every element of $\mathrm{Aut}(M)$.
+\end{lemma}
+
+\begin{proof}
+Any permutation of the atoms extends to a lattice automorphism of a flat
+lattice (meets and joins of distinct atoms are $\bot$ and $\top$
+regardless of names). A permutation mapping each pair $O_a$ to some pair
+$O_b$ --- preserving or swapping the two members --- commutes with $P$,
+and fixes $e$ since $e$ is the unique $P$-fixed atom. This gives the
+wreath group. Each generator of $G$ commutes with each
+$\varphi\in\mathrm{Aut}(M)$: the lattice operations because $\varphi$ is
+a lattice automorphism, and $P$ by definition of $\mathrm{Aut}(M)$.
+Commuting is preserved under composition of term operations.
+\end{proof}
+
+\section{Selector Coordinates at Arity Three}\label{sec:cells}
+
+Fix $k\ge3$ and consider ternary $G$-terms $t$ that are $R$-valued on
+$R^3$ and whose restriction to the fixed-point-free part is the first
+projection: $t|_{\Reven^3}=x_1$ (the \emph{base}).
+
+\begin{lemma}[cell reduction]\label{lem:cells}
+Let $t$ be as above, $k\ge3$. Then:
+\begin{enumerate}
+\item $t(e,e,e)=e$.
+\item (Two-$e$ cells.) For each coordinate $i$ there is a single symbol
+  $A_i\in\{e,+,-\}$ such that for every resolved $v\in\Reven$, the value
+  of $t$ on the input with $v$ at coordinate $i$ and $e$ elsewhere is
+  $e$, $v$, or $Pv$ according as $A_i=e,+,-$.
+\item (One-$e$ cells.) For each coordinate $i$, writing the input as $e$
+  at position $i$ and resolved $u,v$ at the two other positions (in
+  position order), there are symbols $B_{i,S},B_{i,A}\in\{e,+,-\}$ and
+  $B_{i,X}\in\{e,+\ell_1,-\ell_1,+\ell_2,-\ell_2\}$ such that: if $v=u$
+  (same orbit, same sign) the value is $e,u,Pu$ according to $B_{i,S}$;
+  if $v=Pu$ (same orbit, opposite sign) according to $B_{i,A}$; and if
+  $u,v$ lie in distinct orbits the value is $e,u,Pu,v,Pv$ according to
+  $B_{i,X}$, where $\ell_1,\ell_2$ denote the first and second non-$e$
+  coordinate literal.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Throughout, $t$ commutes with $\mathrm{Aut}(M)$ (Lemma~\ref{lem:aut})
+and its values on the given inputs lie in $R$.
+
+(1) The input $(e,e,e)$ is fixed by all of $\mathrm{Aut}(M)$, so its
+value is an $\mathrm{Aut}(M)$-fixed element of $R$; the only such
+element is $e$.
+
+(2) Fix $i$ and $v$; abbreviate the input as $\langle v@i\rangle$.
+Suppose $t\langle v@i\rangle=u\notin\{e,v,Pv\}$; then $u$ lies in an
+orbit $O_b$ disjoint from the orbit of $v$. The automorphism flipping
+$O_b$ and fixing every other atom fixes the input but moves $u$, a
+contradiction. Hence $t\langle v@i\rangle\in\{e,v,Pv\}$. For
+well-definedness across $v$: given resolved $v,w$, choose
+$\psi\in\mathrm{Aut}(M)$ with $\psi(v)=w$; then
+$t\langle w@i\rangle=\psi(t\langle v@i\rangle)$, so the branch
+($e$ / literal / $P$-literal) is independent of $v$.
+
+(3) The same two-step argument applies to each one-$e$ family. For the
+$S$- and $A$-cells the two resolved entries generate a single orbit
+$O(u)$, and any output outside $\{e,u,Pu\}$ lies in a disjoint orbit,
+excluded by a flip fixing the input ($k\ge2$). For the $X$-cell the
+entries occupy two distinct orbits; an output outside
+$\{e,u,Pu,v,Pv\}$ lies in a third orbit, excluded by a flip of that
+orbit --- this is where $k\ge3$ is used. Uniformity across the choices
+of orbits and signs follows from transitivity of the wreath group on
+ordered pairs of distinct signed orbits.
+\end{proof}
+
+\begin{definition}\label{def:table}
+The \emph{selector table} of $t$ is the 12-tuple
+\[
+\theta(t)=(A_1,A_2,A_3;\ B_{1,S},B_{1,A},B_{1,X},\ \dots,\
+B_{3,S},B_{3,A},B_{3,X}),
+\]
+and $\RG=\{\theta(t)\}$ over all ternary $G$-terms $t$, $R$-valued on
+$R^3$, with $t|_{\Reven^3}=x_1$. By Lemma~\ref{lem:cells}, two terms
+over the base $x_1$ with the same table have the same restriction to
+all of $R^3$, so $|\RG|$ is exactly the number of distinct
+$R^3$-restrictions in the $x_1$-fiber. We write
+$C(3,k{\ge}3)=|\RG|$; the alphabet of Lemma~\ref{lem:cells} is
+$k$-independent once $k\ge3$, and the certificates confirm the value is
+the same for every $k\ge3$. The a-priori envelope is
+$3^9\cdot5^3=2{,}460{,}375$ tables.
+\end{definition}
+
+\section{Refutation of the Linear Routing Law}
+
+The linear routing law asserts that the fixed-point behavior of a term
+over the base $x_1$ is one of $2n+1$ \emph{global} targets: route every
+$e$-containing input to the literal at a fixed position $j$ (forward or
+backward), or route every such input to $e$. At $n=3$ these are seven
+constant tables; the law predicts $C(3,k)=7$.
+
+\begin{theorem}[refutation]\label{thm:refute}
+For every $k\ge1$, the ternary $G$-term
+$Q_2=(x_1\wedge(x_2\vee Px_2))\vee(x_2\wedge Px_2)$ satisfies
+$Q_2|_{\Reven^3}=x_1$, is $R$-valued on $R^3$, and routes
+conditionally: for every $x\in R^3$,
+\[
+Q_2(x)=e \text{ if } x_2=e,
+\qquad
+Q_2(x)=x_1 \text{ if } x_2\ne e.
+\]
+In particular $Q_2$'s behavior is not any of the seven global targets,
+and together with its coordinate-3 twin
+$Q_3=(x_1\wedge(x_3\vee Px_3))\vee(x_3\wedge Px_3)$ one gets
+$C(3,k)\ge9>7$ for every $k\ge1$.
+\end{theorem}
+
+\begin{proof}
+If $x_2\in\Reven$, then $x_2$ and $Px_2$ are the two distinct atoms of
+one orbit, so $x_2\vee Px_2=\top$ and $x_2\wedge Px_2=\bot$; hence
+$Q_2=(x_1\wedge\top)\vee\bot=x_1$. If $x_2=e$, then
+$x_2\vee Px_2=e$ and $x_2\wedge Px_2=e$, so $Q_2=(x_1\wedge e)\vee e$;
+for $x_1\ne e$ the meet of the distinct atoms $x_1,e$ is $\bot$, giving
+$Q_2=e$, and for $x_1=e$ it is $e$. So $Q_2=e$ on $\{x_2=e\}$ and
+$Q_2=x_1$ elsewhere; in particular $Q_2$ is $R$-valued on $R^3$ and
+restricts to $x_1$ on $\Reven^3$.
+
+Non-globality: on $(a,b,e)$ with $a,b\in\Reven$, $Q_2$ returns $a$ (so
+it is not the $e$-route and not a position-2 or position-3 route), while
+on $(a,e,b)$ it returns $e$ (so it is not the $x_1$-route nor any signed
+position route, all of which return a resolved value there). $Q_3$
+behaves symmetrically and differs from $Q_2$ on $(a,e,b)$ versus
+$(a,b,e)$. Hence the $x_1$-fiber contains the seven global targets,
+$Q_2$, and $Q_3$: nine distinct restrictions.
+\end{proof}
+
+In selector coordinates ($k\ge3$) $Q_2$'s table has non-$e$ entries
+exactly on the coordinate-3 block
+($B_{3,S}=B_{3,A}=+$, $B_{3,X}=+\ell_1$, all other entries $e$) --- a
+mixed table, which no global target produces.
+
+\section{The Three Necessity Laws}\label{sec:laws}
+
+\begin{fact}[certified; binary closure]\label{fact:binary}
+For binary terms over the base $x_1$, the cell reduction yields a pair
+$(\alpha,\beta)\in\{e,+,-\}^2$ ($\alpha$ classifying $s(v,e)$, $\beta$
+classifying $s(e,v)$), and the realizable pairs are exactly
+\[
+\mathcal P_2=\{(e,e),(+,e),(-,e),(e,+),(e,-)\},
+\]
+i.e.\ $C(2,k)=5$: at most one of the two cells is non-$e$. (Complete
+closure computation of the binary $x_1$-fiber; shipped certificate.)
+\end{fact}
+
+\begin{law}[signed binary minors]\label{law:minor}
+For each coordinate $i$ of a realizable ternary table:
+$(A_i,B_{i,S})\in\mathcal P_2$ and $(A_i,B_{i,A})\in\mathcal P_2$.
+Consequently the triple $(A_i,B_{i,S},B_{i,A})$ has $11$ admissible
+values, and with $B_{i,X}$ unconstrained the envelope is
+$(11\cdot5)^3=166{,}375$.
+\end{law}
+
+\begin{proof}
+A signed identification of a $G$-term is again a $G$-term, $R$-valued
+whenever $t$ is, with a signed-projection base; composing with $P$
+normalizes the base to $x_1$ without changing the set $\mathcal P_2$
+(stable under either sign flip). Choose the identification so that its
+two binary cells read the target cells of $t$: for $i=2$, the minor
+$s(u,w)=t(w,u,w)$ has $s(v,e)=t(e,v,e)$ (the $A_2$ cell) and
+$s(e,v)=t(v,e,v)$ (the $B_{2,S}$ cell), while $s'(u,w)=t(w,u,Pw)$ reads
+$(A_2,B_{2,A})$; the other coordinates are symmetric. By
+Fact~\ref{fact:binary} each induced pair lies in $\mathcal P_2$. Count:
+$A_i\ne e$ (2 signs) forces both $B$-entries to $e$; $A_i=e$ leaves
+both free ($3\cdot3$); total $2+9=11$.
+\end{proof}
+
+\begin{law}[constant-$e$ slice sparsity]\label{law:slice}
+$(A_j,A_l)\in\mathcal P_2$ for every pair $j\ne l$; equivalently
+$\#\{i:A_i\ne e\}\le1$. The envelope shrinks to
+$5^3(9^3+6\cdot9^2)=151{,}875$.
+\end{law}
+
+\begin{proof}
+The slice $s(u,v)=t(u,v,e)$ is a binary term of the expanded clone
+$G_e=\Clo\{\wedge,\vee,P,e\}$, $R$-valued on $R^2$, with base $x_1$.
+Its completion cells $s(v,e)=t(v,e,e)$ and $s(e,v)=t(e,v,e)$ read
+exactly $A_1$ and $A_2$. The certified $R$-valued quotient closure of
+the binary $G_e$-fiber ($225=45\cdot5$ patterns) shows the two
+completion cells of every realizable slice form a pair in
+$\mathcal P_2$. The three slices give all three pairs $(A_j,A_l)$;
+membership in $\mathcal P_2$ says no two $A$'s are simultaneously
+non-$e$. Count: $B_X$-entries contribute $5^3$; the $(B_S,B_A)$-profile
+contributes $9^3$ when all $A_i=e$ and $9^2$ for the passive
+coordinates when exactly one $A_i\ne e$ ($3$ positions $\times$ $2$
+signs; the active coordinate is forced by Law~\ref{law:minor}); total
+$5^3(9^3+6\cdot9^2)=151{,}875$.
+\end{proof}
+
+\begin{law}[BX-forcing]\label{law:bx}
+$A_i\ne e\Rightarrow B_{i,X}=e$, for every coordinate $i$. (Certified
+ternary closure probe.) The law is not implied by
+Laws~\ref{law:minor}--\ref{law:slice}: the table with $A_1=+$,
+$B_{1,X}=+\ell_1$, and every other entry $e$ satisfies both and
+violates BX-forcing --- so the $151{,}875$-envelope is not exact.
+\end{law}
+
+\begin{definition}
+\MBX{} is the set of tables satisfying
+Laws~\ref{law:minor}--\ref{law:bx}.
+\end{definition}
+
+\begin{proposition}[envelope count]\label{prop:count}
+$|\MBX|=45^3+6\cdot45^2=91{,}125+12{,}150=103{,}275$.
+\end{proposition}
+
+\begin{proof}
+All $A_i=e$: each coordinate block contributes $3\cdot3\cdot5=45$;
+total $45^3$. Exactly one $A_i\ne e$ ($3$ positions, $2$ signs): the
+active block is fully forced ($B_S=B_A=e$ by Law~\ref{law:minor},
+$B_X=e$ by Law~\ref{law:bx}), the passive blocks contribute $45$ each;
+total $6\cdot45^2$. Law~\ref{law:slice} excludes every other case.
+\end{proof}
+
+\section{Sufficiency: Near-Unanimity Interpolation}\label{sec:suff}
+
+\begin{lemma}[near-unanimity terms]\label{lem:nu}
+For every $m\ge3$, the lattice term
+$\NU_m(y_1,\dots,y_m)=\bigvee_{r=1}^{m}\bigwedge_{s\ne r}y_s$ is a
+$G$-term, and in every lattice it satisfies the near-unanimity law: if
+all arguments except possibly one equal $x$, then $\NU_m$ evaluates to
+$x$.
+\end{lemma}
+
+\begin{proof}
+Suppose $y_s=x$ for all $s\ne\mathit{bad}$. The meet
+$\bigwedge_{s\ne\mathit{bad}}y_s$ equals $x$; every other meet is a
+meet of $x$'s and possibly $y_{\mathit{bad}}$, hence equals $x$ or
+$x\wedge y_{\mathit{bad}}$, in both cases $\le x$. The join of $x$ with
+elements $\le x$ is $x$.
+\end{proof}
+
+\begin{lemma}[majority-lift interpolation]\label{lem:lift}
+Let $A$ be a set with operations $\NU_m:A^m\to A$ ($m\ge3$) satisfying
+the near-unanimity law, $I$ a finite index set, and $S\subseteq A^I$
+closed under coordinatewise $\NU_m$. If a target $\theta\in A^I$ has,
+for every pair $i,j\in I$, a witness $w\in S$ with $w(i)=\theta(i)$ and
+$w(j)=\theta(j)$, then $\theta\in S$.
+\end{lemma}
+
+\begin{proof}
+By induction on $|J|$, every nonempty $J\subseteq I$ has some
+$w_J\in S$ agreeing with $\theta$ on $J$; $J=I$ concludes. For
+$|J|\le2$ this is the hypothesis. For $|J|=m\ge3$, enumerate
+$J=\{j_1,\dots,j_m\}$ and set
+$w_J=\NU_m(w_{J\setminus\{j_1\}},\dots,w_{J\setminus\{j_m\}})$
+coordinatewise, which lies in $S$ by closure. At $c=j_p\in J$ every
+parent except possibly the $p$-th agrees with $\theta(c)$, so the
+near-unanimity law gives $w_J(c)=\theta(c)$.
+\end{proof}
+
+Instantiate: $A=M$, $I$ the 12-cell index set, $S$ the set of 12-tuples
+of cell values realized by $G$-terms over the base $x_1$ ($S$ is closed
+under coordinatewise $\NU_m$ because $\NU_m$ applied to $m$ terms is
+again a $G$-term over the base $x_1$, by the near-unanimity law applied
+to $m$ copies of $x_1$; evaluation is pointwise).
+
+\begin{fact}[certified; pair witnesses]\label{fact:pairs}
+For every cell subset $\{A_1,A_2,A_3\}\cup S'$ with $S'$ among the
+$B$-cells, $|S'|\le3$, the projection of the realizable set onto those
+cells is computed by the shipped saturation replay (subset sizes
+$1,2,3$: $9,36,84$ projections; maximal projection sizes $27,95,275$;
+status PASS). In particular every pair projection of every
+$\theta\in\MBX$ is realized. The replay was recompiled and re-run
+independently for this edition; the output is byte-identical to the
+shipped certificate.
+\end{fact}
+
+\begin{theorem}[exact count]\label{thm:count}
+For $k\ge3$: $\RG=\MBX$ and $C(3,k{\ge}3)=103{,}275$.
+\end{theorem}
+
+\begin{proof}
+($\subseteq$) Laws~\ref{law:minor}--\ref{law:bx}. ($\supseteq$) Let
+$\theta\in\MBX$. By Fact~\ref{fact:pairs} every pair projection of
+$\theta$ is realized; by Lemmas~\ref{lem:nu}--\ref{lem:lift} (the DAG
+over the 12-cell index set has $\binom{12}{2}=66$ pair leaves and
+$\sum_{r=3}^{12}\binom{12}{r}=4{,}017$ near-unanimity nodes) $\theta$
+is realized by a $G$-term over the base $x_1$. The count is
+Proposition~\ref{prop:count}.
+\end{proof}
+
+\section{Consequences and Cross-Checks}
+
+With the fixed-point-free ternary factor
+$F(3,k{\ge}3)=2^4\cdot4^6\cdot6=393{,}216$ (whose $k=1$ constituent,
+the crown count $2^{2^{n-1}}$, is proved in \cite{crown}; the general
+product formula remains open, \S\ref{sec:open}), the plug-in product
+for the full ternary restriction count is
+\[
+F(3,k{\ge}3)\cdot C(3,k{\ge}3)=393{,}216\cdot103{,}275
+=40{,}609{,}382{,}400,
+\]
+subject to the equal-fiber question of \S\ref{sec:open}. The bound
+chain $2{,}460{,}375\to166{,}375\to151{,}875\to103{,}275$ is strictly
+decreasing with explicit witnesses at each cut. All arithmetic is
+re-checked by the shipped script and by the Lean development.
+
+\section{What Remains Open}\label{sec:open}
+
+\begin{enumerate}
+\item \textbf{General-arity extension counts.} For $n\ge4$ the exact
+  $C(n,k)$ is unknown; the linear law provides only the lower bound
+  $2n+1$, and for $n\ge k+1$ a signature-isolation regime with count
+  $(2k+1)^{e(n,k)}$, $e(n,k)=S(n,k{+}1)\cdot2^{\,n-k-1}$ (Stirling
+  numbers of the second kind), takes over; the boundary is not located.
+\item \textbf{Equal-fiber factorization.} That every base fiber has the
+  same size as the $x_1$-fiber is verified at $n=2$ and open at
+  $n\ge3$; the product above is exact only modulo this.
+\item \textbf{The fixed-point-free product formula.} The formula
+  $F(n,k)=\prod_{b=1}^{\min(n,k)}(2b)^{S(n,b)\cdot2^{n-b}}$ is
+  numerically verified in the shipped scripts and proved here only in
+  its $k=1$ constituent \cite{crown}; a full proof is open.
+\item \textbf{$k=2$.} The ternary count at $k=2$ (two orbits; the
+  $X$-cell alphabet degenerates) is not asserted.
+\end{enumerate}
+
+\paragraph{A scope guard.} The counts of this paper are sizes of
+extension-data sets. They are not claimed to coincide with, measure, or
+refine any obstruction-theoretic invariant of the carrier series; size
+and obstruction are independent axes in this program.
+
+\section{Certificates and Mechanization}\label{sec:mech}
+
+\textbf{Certified layer.} The paper consumes four finite computations,
+shipped as replayable artifacts with frozen outputs: (C1) the binary
+closure behind Fact~\ref{fact:binary}; (C2) the binary $G_e$ quotient
+closure behind Law~\ref{law:slice} ($225$ patterns); (C3) the ternary
+closure probe behind Law~\ref{law:bx}; (C4) the projection saturations
+behind Fact~\ref{fact:pairs} (C++, subset widths $1$--$3$). For this
+edition, (C4) was recompiled from source on an independent toolchain
+and its output verified byte-identical to the shipped certificate, and
+the arithmetic/witness script was re-run with all items PASS.
+
+\textbf{Lean layer} (core Lean~4; no mathlib; no
+\texttt{native\_decide}; no \texttt{sorry}; kernel axioms at most
+\texttt{[propext, Quot.sound]}):
+\begin{itemize}
+\item \texttt{majority\_lift\_indexed} --- Lemma~\ref{lem:lift} in full
+  abstract form (finite indexings; a constructive finite-choice lemma;
+  no classical choice);
+\item \texttt{nu3\_law}, \texttt{lattice\_sanity} ---
+  Lemma~\ref{lem:nu} at $m=3$ on the concrete nine-element carrier
+  ($k=3$), with the lattice sanity facts, by kernel \texttt{decide};
+\item \texttt{q2\_behavior}, \texttt{q2\_not\_global} ---
+  Theorem~\ref{thm:refute}'s behavior and non-globality, exhaustively
+  on the nine-element carrier by kernel \texttt{decide};
+\item \texttt{count\_103275} --- Proposition~\ref{prop:count} and the
+  envelope-chain arithmetic by kernel \texttt{decide}.
+\end{itemize}
+The division of labor is stated honestly: the finite closure facts
+(C1)--(C4) are certificate-level premises, not Lean theorems; the
+structural spine (interpolation, witness evaluations, counting) is
+machine-verified.
+
+\begin{thebibliography}{9}
+\bibitem{bakerpixley} K.~A. Baker, A.~F. Pixley. \emph{Polynomial
+interpolation and the Chinese Remainder Theorem for algebraic systems.}
+Mathematische Zeitschrift 143:165--174, 1975. doi:10.1007/BF01187059.
+\bibitem{lau} D.~Lau. \emph{Function Algebras on Finite Sets.}
+Springer, 2006. doi:10.1007/3-540-36023-9.
+\bibitem{post} E.~L. Post. \emph{The Two-Valued Iterative Systems of
+Mathematical Logic.} Princeton University Press, 1941.
+doi:10.1515/9781400882366.
+\bibitem{rosenberg} I.~G. Rosenberg. \emph{Complete sets of operations
+for finite algebras.} Mathematische Nachrichten 44(1--6):253--258,
+1970. doi:10.1002/mana.19700440120.
+\bibitem{janov} Yu.~I. Janov, A.~A. Muchnik. \emph{On the existence of
+$k$-valued closed classes without a finite basis.} Doklady Akademii
+Nauk SSSR 127:44--46, 1959.
+\bibitem{wcy1} W.~C. Yang. \emph{Finite-Energy Epistemic Logic with
+Conservative Pointed Extension and Negation Geometry.} Public edition
+v1.0, 2026. DOI: 10.5281/zenodo.21800031.
+\bibitem{wcy2} W.~C. Yang. \emph{The Price of NOT on \textsf{D4}.}
+Public edition v1.0, 2026. DOI: 10.5281/zenodo.21800033.
+\bibitem{coatom} W.~C. Yang. \emph{T0 Is a Maximal Clone on the
+Three-Element Domain.} Public edition v1.0, 2026.
+DOI: 10.5281/zenodo.21866478.
+\bibitem{crown} W.~C. Yang. \emph{The Resolved-Face Crown of the
+Dual-Rail Carrier.} Public edition v1.0, 2026.
+DOI: 10.5281/zenodo.21866741.
+\end{thebibliography}
+
+\section*{Authorship \& provenance}
+
+Won Chul Yang, independent researcher. The mathematics of this paper is
+the author's, developed inside the author's flat-carrier programme; the
+finite closure computations were produced and certified inside that
+programme, and were independently reproduced for this edition. AI
+assistance (Anthropic Claude family) was used for the
+machine-verification layer --- the Lean~4 development, the independent
+replay of the certificates, and the preparation of this manuscript ---
+with the Lean~4 kernel as the acceptance gate for that layer. The
+refutation of the linear routing law (Theorem~\ref{thm:refute}) and the
+closure of the exact count at $103{,}275$ supersede the corresponding
+conjectural statements in the author's earlier internal manuscripts.
+Corrections are invited.
+
+Licenses: Apache-2.0 (Lean artifacts, scripts, and certificates),
+CC~BY~4.0 (text).
+
+\end{document}
