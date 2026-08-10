@@ -2,6 +2,8 @@
 
 **Won Chul Yang** — public edition v1.0 (2026)
 
+DOI: [10.5281/zenodo.21868044](https://doi.org/10.5281/zenodo.21868044)
+
 Two results about the clone G = Clo{∧, ∨, P} on the odd flat carrier —
 the height-two lattice with k rail-swap atom pairs plus one swap-fixed
 atom e:

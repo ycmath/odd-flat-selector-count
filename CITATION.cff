@@ -4,7 +4,8 @@ authors:
   - family-names: Yang
     given-names: Won Chul
 title: "Exact Selector Counting on the Odd Flat Carrier: Refutation of the Linear Routing Law and the Count 103,275"
-version: v1.0.0
+version: v1.0.1
 date-released: 2026-08-05
+doi: 10.5281/zenodo.21868044
 license: Apache-2.0
 repository-code: "https://github.com/ycmath/odd-flat-selector-count"
